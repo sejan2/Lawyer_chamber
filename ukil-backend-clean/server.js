@@ -23,6 +23,11 @@ app.get('/uploads/:name', async (req, res, next) => {
 });
 app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 
+// ── Health check ───────────────────────────────────────────────
+app.get('/api/health', (req, res) => {
+  res.json({ status: 'ok', app: 'Ukil API', version: '1.0.0' });
+});
+
 // ── Routes (ORDER MATTERS — specific before wildcard) ──────────
 app.use('/api/auth',          require('./routes/auth'));
 app.use('/api/admin',         require('./routes/admin'));
@@ -34,11 +39,6 @@ app.use('/api/blogs',         require('./routes/blog'));        // blog: public 
 app.use('/api',               require('./routes/casePlan'));    // case plan + stage tracking
 app.use('/api',               require('./routes/court'));       // court workflow
 app.use('/api',               require('./routes/timeline'));    // timeline + chat
-
-// ── Health check ───────────────────────────────────────────────
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', app: 'Ukil API', version: '1.0.0' });
-});
 
 // ── 404 ────────────────────────────────────────────────────────
 app.use((req, res) => {
